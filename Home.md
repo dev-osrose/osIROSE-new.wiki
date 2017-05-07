@@ -1,6 +1,6 @@
 Welcome to the osIROSE-new wiki!
 
-This wiki is written to help you get your way around the code base. Remember there is always a (gitter)[https://gitter.im/dev-osrose/osIROSE] available where you can ask your questions if the wiki isn't enough.
+This wiki is written to help you get your way around the code base. Remember there is always a [gitter](https://gitter.im/dev-osrose/osIROSE) available where you can ask your questions if the wiki isn't enough.
 
 All of the code is contained in the `src/` folder. The `tools/` folder contains all of the dependencies the whole project needs. The `Database/` folder contains the database schema. the `ci/` folder contains all of the scripts to install dependencies & compile the project.
 
@@ -10,5 +10,9 @@ The project is separated into multiple simpler sub-projects.
 * The login server which is responsible for creating & logging in accounts.
 * The char server which is responsible for creating, editing, selecting & deleting characters.
 * The map server which does everything else.
+
+The client for the game can be downloaded [here](https://drive.google.com/open?id=0Bz7yQ-Ibu-t-elItRUcyZ0VXeTQ). This client needs to be patched with the latest patch that can be found [here](https://github.com/dev-osrose/osIROSE-new/releases). To run the game, there is a start.bat file where you'll have to change the IP address to the server IP. Then run that file.
+
+To create an account, you'll have to use the SQL function `create_account(username, password);` once the database is created. There is no other way to create an account right now.
 
 TODO : write one page per sub-project.
