@@ -15,4 +15,7 @@ The client for the game can be downloaded [here](https://drive.google.com/open?i
 
 To create an account, you'll have to use the SQL function `create_account(username, password);` once the database is created. There is no other way to create an account right now.
 
+# How can you contribute?
+It's really simple! We are trying to replicate the official server for now. This means that the client should perfectly run. One easy thing is to test around, see on the server logs which packet isn't implemented and implement it. Ask on gitter if you don't know what to do :)
+
 TODO : write one page per sub-project.
