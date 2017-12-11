@@ -13,7 +13,7 @@ The project is separated into multiple simpler sub-projects.
 
 The client for the game can be downloaded [here](https://drive.google.com/open?id=0Bz7yQ-Ibu-t-elItRUcyZ0VXeTQ). This client needs to be patched with the latest patch that can be found [here](https://github.com/dev-osrose/osIROSE-new/releases). To run the game, there is a start.bat file where you'll have to change the IP address to the server IP. Then run that file.
 
-To create an account, you'll have to use the SQL function `create_account(username, password);` once the database is created. There is no other way to create an account right now.
+To create an account, you'll have to use the SQL function `create_account(username, password);` once the database is created. You can also set `createAccountOnFail` to true in the config file, which will create an account when you fail to login the first time. Beware of creating accounts when not properly writing the username/password when logging in. This option should be disabled in production and users should go through a web-based portal instead.
 
 # How can you contribute?
 It's really simple! We are trying to replicate the official server for now. This means that the client should perfectly run. One easy thing is to test around, see on the server logs which packet isn't implemented and implement it. Ask on gitter if you don't know what to do :)
