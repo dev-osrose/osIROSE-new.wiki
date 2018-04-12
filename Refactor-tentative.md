@@ -10,6 +10,8 @@ We have a `class Map` that implements the logic of the game for a particular map
 * `class PacketQueue`: holds onto the non processed packets. Is thread safe. Has a `void push(int socketFrom, class Packet)` and a `<int, classPacket> pop()`.
 * `class SystemManager`: holds onto the systems. Registers the systems with the packet type for easy packet delivery. Has a `void processPacket(class Entity, class Packet)`, a `void update(double dt)`.
 
+We have different `class System` that implement the different logic aspects of the game. Each class should aim to be as dependent of each other as possible. Avoid side effects if possible.
+
 ## Explanation of all the ids
 * socketId: networking related id, comes from the `class Networking` and is internal to it. (This seems easier to manage than pointers when separating the maps into different processes)
 * `class Entity`: an entity, can be a character, an NPC, an item and so on
