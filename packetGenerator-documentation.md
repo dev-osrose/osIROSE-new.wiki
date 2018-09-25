@@ -117,7 +117,8 @@ std::vector<ChannelListReply::ChannelInfo> channels I s(uint8_t) &
 ```
 This will store the items in an array using ISerialize.
 
-```PAKCS_TEST
+```
+PAKCS_TEST
 uint16_t id_attacker EntityA::BasicInfo::id
 uint16_t id_defender EntityB::BasicInfo::id
 uint16_t damage EntityA::"RoseCommon::Damage"::value
