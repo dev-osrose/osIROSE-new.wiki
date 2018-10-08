@@ -1,4 +1,5 @@
-# Refactoring tentative explanation
+# Map server high level explanation
+This wiki page was written when I needed to do refactoring on the project to get a better understanding of the whole code base. It is probably not very well detailed and assumes a lot of prior knowledge, but it might come in handy so I'll leave it. I'll try to get back to it at a later stage.
 
 We have a `class ThreadManager` that holds onto the threads, spawns them at startup and cleans up when killing the process. It also has a `separateMap(int id)` function that separates a map into its own process.
 
