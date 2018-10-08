@@ -18,5 +18,11 @@ Logging is really important during development but also during normal operations
 # sqlpp11, sqlpp11-mysqlconnector, and date
 Using SQL is a mess. It's a string only request that is sent over the network to a server. We didn't want to have raw SQL requests everywhere, because it is prone to bugs and errors, but we didn't want to have fixed requests either. Prepared requests on the server would be faster, but a lot more constraining for us. That's why we went with sqlpp11, which gives us the flexibility of raw SQL requests but with a compile-time correctness verification, at a cost of compilation time. There is a connection cache in core that caches the connections (So we can have multiple connections at the same time but we keep them open for speed). The actual queries are in the logic code.
 
+# Breakpad
+We are doing an open source project. As such, our code base will get to run on multiple different hardware and software, and it might crash. To be able to debug the crash, we need the stack trace and the logs at the moment of the crash. The logs can be copied by the person who was using it, but not many people know how to get a core dump of the crash. This is why we added breakpad. This automatically creates a mini core dump when required and people can send it to us.
+
+# Google test and GMock
+For unit testing.
+
 # entityX
 TODO
