@@ -16,7 +16,7 @@ The project is separated in 10 parts:
 * [NodeServer (src/node/)](src/node/node.md) The node server
 * [Tests (src/tests/)](src/tests/tests.md) All of the unit tests for the codebase
 
-The client for the game can be downloaded [here](https://drive.google.com/open?id=0Bz7yQ-Ibu-t-elItRUcyZ0VXeTQ). This client needs to be patched with the latest patch that can be found [here](https://github.com/dev-osrose/osIROSE-new/releases). To run the game, there is a start.bat file where you'll have to change the IP address to the server IP. Then run that file.
+The client for the game is 112_112_na. This client needs to be patched with the latest patch that can be found [here](https://github.com/dev-osrose/osIROSE-new/releases). To run the game, there is a start.bat file where you'll have to change the IP address to the server IP. Then run that file.
 
 To create an account, you'll have to use the SQL function `create_account(username, password);` once the database is created. You can also set `createAccountOnFail` to true in the config file, which will create an account when you fail to login the first time. Beware of creating accounts when not properly writing the username/password when logging in. This option should be disabled in production and users should go through a web-based portal instead.
 
