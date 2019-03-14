@@ -54,6 +54,64 @@ Example:
 ```
 
 ## Simple type tag
+You can consider the simple type as being a `struct` or `enum` in C++. This type will be set in the buffer according to its restrictions. A simple type tag only has one attribute: `name`.
+Example:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <simpleType name="A"/>
+</packet>
+```
+
+### Restrictions
+Restrictions are what make a simple type interesting. It restricts the input/output of the simple type based on an underlying type. Currently, four restrictions are implemented: enumeration, min value, max value, and length. The restriction tag has a single attribute: `base` which indicates the underlying base type. Please do not mix up the different restrictions (apart from min/max value) as the generator has not been designed to deal with that.
+
+#### Enumerations
+Enumeration members have a `value` attribute and can have an `id` attribute. If the `id` attribute is not set, the id will automatically be `previous_id + 1`, starting from 0.
+To declare an enum, the format is the following:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <simpleType name="MyEnum">
+        <restriction base = "uint8_t">
+            <enumeration value = "ENUM_1"/>
+            <enumeration value = "ENUM_2" id = "42"/>
+        </restriction>
+    </simpleType>
+</packet>
+```
+This will declare the following enum:
+```cpp
+enum MyEnum : uint8_t {
+    ENUM_1 = 0,
+    ENUM_2 = 42,
+};
+```
+
+#### Min/max value
+A restriction on the value of an integer/float/double/(complex?). It'll return false when parsing in/out if the value read/written is lower/higher than the provided value.
+Example:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <simpleType name="MyValueBetween10And20">
+        <restriction base = "uint8_t">
+            <minValue value = "10"/>
+            <maxValue value = "20"/>
+        </restriction>
+    </simpleType>
+</packet>
+```
+
+#### Length
+This will limit the length of a std container when writing/reading. Mostly used with strings to have an array of characters.
+Example:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <simpleType name="MyStringWith10Chars">
+        <restriction base = "std::string">
+            <length value = "10"/>
+        </restriction>
+    </simpleType>
+</packet>
+```
 
 ## Complex type tag
 
