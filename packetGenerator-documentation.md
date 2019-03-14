@@ -114,7 +114,83 @@ Example:
 ```
 
 ## Complex type tag
+A complex type is based on the same idea as a simple type, but instead of containing restrictions, it contains other types and/or elements in a sequence or a choice. A complex type can contain simple types, but also other complex types. There is no way for a complex type to contain itself (it wouldn't make much sense). The only attribute of a complex type is `name`.
+Example:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <complexType name="A"/>
+</packet>
+```
+
+### Sequence
+A sequence is represented as a `struct` in C++. As such, `element` tags can be added to the sequence with all of the previously described attributes available. `sequence` and `choice` tags can also be added. There is a new attribute added as well: `bits`, which declares a bit field in the struct. The whole struct is packed, so no padding is added in between members. When a sequence is declared inside a `choice` tag, it is possible to mark the sequence as `inline`, which will effectively inline the struct inside the union.
+Example:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <complexType name="MySequence">
+        <sequence>
+            <element name="a" type="uint8_t"/>
+            <element name="b" type="uint16_t"/>
+        </sequence>
+    </complexType>
+</packet>
+```
+Can be represented in C++ as:
+```cpp
+struct MySequence {
+    uint8_t a;
+    uint16_t b;
+};
+```
+Example of an inlined sequence:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <complexType name="MyInlinedSequence">
+        <choice>
+            <sequence inline="true">
+                <element name="a" type="uint8_t"/>
+                <element name="b" type="uint8_t"/>
+            </sequence>
+            <element name="total" type="uint16_t"/>
+        </choice>
+    </complexType>
+</packet>
+```
+Will generate the following C++:
+```cpp
+union MyInlinedSequence {
+    struct {
+        uint8_t a;
+        uint8_t b;
+    } /* name omitted */;
+    uint16_t total;
+};
+```
+
+### Choice
+A choice is basically an `union` in C++. A choice can contain `element` tags as well as `sequence` and `choice` elements.
+Example:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <complexType name="MyChoice">
+        <choice>
+            <element name="a" type="uint16_t"/>
+            <element name="b" type="uint16_t"/>
+        </choice>
+    </complexType>
+</packet>
+```
+Will generate the following C++:
+```cpp
+union MyChoice {
+    uint16_t a;
+    uint16_t b;
+};
+```
 
 ## Include tag
+The `include` tag is actually two tags. The first one `include` can include external header files (with the available boolean attribute `system` to use angled-brackets instead of double-quotes). The second one is `includeXml` which includes any other xml in the file.
+You can have non-packet xml files with multiple declarations of `simpleType` or `complexType` in it and include those common xmls into your packets to be able to reuse them. Only `simpleType` and `complexType` at the root level (and their own elements/includes) are taken into account when resolving names.
 
 ## Documentation
+For every tag you can add a tag `documentation` in it. The text available in the `documentation` tag will be set before the tag that it is attached to. It will be set in the C-style documentation in the header file of the generated code.
