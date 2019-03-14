@@ -39,9 +39,24 @@ The element tag is the easiest tag to understand. It represents an element in th
 The elements has the following attributes:
 - `type` (required) the type of the element (with the required namespaces, an example would be `std::string`)
 - `name` (required) the name of the element (the getter will be `get_name()` and the setter will be `set_name()`, with the case respected)
-- `default` (optional, defaults to `create`) The default value when creating the packet. Can be one of `create`, `a value`. `create` means to let the C++ compile decide on the default for this type, otherwise set to the provided value.
+- `default` (optional, defaults to `create`) The default value when creating the packet. Can be one of `create`, `none`, `a value`. `create` means to let the C++ compile decide on the default for this type, otherwise set to the provided value. The `none` value is similar to the `create` value, but doesn't add it to the `packet::create()` parameter list. The `a value` option also does not add it to the parameter list.
 - `occurs` (optional, defaults to none) The number of time this element should be added to the buffer. It can be either `a number` or `unbounded`. if a number is provided, the element will effectively be a `std::array`, otherwise it will be a `std::vector`.
 - `sizeOccurs` (optional, defaults to none) The size of the vector size. If set, the size will be set before the vector. Otherwise, it won't. Only useful for `occurs="unbounded"`.
 - `ref` (optional, defaults `false`) Sets if the element should be passed by reference (the packet still makes a copy internally).
-- `readWrite` (optional)
-- `enum` (optional)
+- `readWrite` (optional, defaults to none) Specify the way this variable should be read and written. It should only be used in very specific scenarios, the default implied way should be good enough for all cases.
+- `enum` (optional, defaults to none) Specify the type of the enum. Should only be used if the enum is from an external C++ header file (If the enum is declared in XML, the generator is smart enough to find its type).
+Example:
+```xml
+<packet ePacketType = "PAKCS_TEST">
+    <element name="a" type="uint8_t"/>
+    <element name="b" type="uint8_t" occurs="unbounded" sizeOccurs="uint8_t"/>
+</packet>
+```
+
+## Simple type tag
+
+## Complex type tag
+
+## Include tag
+
+## Documentation
